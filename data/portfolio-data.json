@@ -1,14 +1,14 @@
 {
   "profile": {
     "name": "Shilu Jas",
-    "title": "Full-Stack Developer",
+    "title": "Full-Stack Developer (MERN)",
     "tagline": "Building digital experiences that actually work.",
     "role": "Full-Stack / MERN Developer",
     "email": "shilujastsy@gmail.com",
     "phone": "+91 8891337414",
     "location": "Kozhikode, Kerala",
     "status": "Available for opportunities",
-    "bio": "MERN Stack Developer with hands-on experience in building scalable, production-grade full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Skilled in developing responsive user interfaces, designing RESTful APIs, and integrating backend services. Passionate about debugging, performance optimization, and turning complex ideas into functional digital products.",
+    "bio": "MERN & Frontend Developer with hands-on experience building responsive web interfaces, integrating RESTful APIs, and designing modular React.js components. Skilled in optimizing UI performance, state management, and cross-browser responsiveness across complex web applications. Experienced in full-stack project execution, automated API verification with Postman, and collaborative software development.\n",
     "avatar": "/images/avatar.jpg",
     "github": "https://github.com/shilujasprojects",
     "linkedin": "https://www.linkedin.com/in/shilu-jas/",
@@ -496,20 +496,6 @@
           "eventura",
           "victory-ecom-connect"
         ]
-      },
-      {
-        "name": "Cursor",
-        "level": "Proficient",
-        "highlight": false,
-        "category": "tools",
-        "projects": []
-      },
-      {
-        "name": "Antigravity",
-        "level": "Proficient",
-        "highlight": false,
-        "category": "tools",
-        "projects": []
       }
     ],
     "testing": [
@@ -542,6 +528,45 @@
           "eventura",
           "victory-ecom-connect",
           "empty-freight"
+        ]
+      }
+    ],
+    "aiAssisted": [
+      {
+        "name": "Cursor / AI IDEs",
+        "level": "Advanced",
+        "highlight": true,
+        "category": "aiAssisted",
+        "projects": [
+          "eventura",
+          "empty-freight"
+        ]
+      },
+      {
+        "name": "Antigravity AI Agent",
+        "level": "Advanced",
+        "highlight": true,
+        "category": "aiAssisted",
+        "projects": [
+          "eventura"
+        ]
+      },
+      {
+        "name": "GitHub Copilot",
+        "level": "Proficient",
+        "highlight": true,
+        "category": "aiAssisted",
+        "projects": [
+          "eventura"
+        ]
+      },
+      {
+        "name": "ChatGPT & Prompting",
+        "level": "Advanced",
+        "highlight": false,
+        "category": "aiAssisted",
+        "projects": [
+          "hospital-management"
         ]
       }
     ]
@@ -646,7 +671,7 @@
   "education": [
     {
       "degree": "Master of Computer Application (MCA)",
-      "institution": "KMCT School of Business, KTU University",
+      "institution": "KMCT College of Engineering, KTU University",
       "location": "Kozhikode, Kerala",
       "period": "2023 – 2025",
       "score": "CGPA: 8.05 / 10",

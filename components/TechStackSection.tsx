@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Code2, Server, Database, Wrench, CheckCircle, Sparkles } from "lucide-react";
+import { Code2, Server, Database, Wrench, CheckCircle, Sparkles, Bot } from "lucide-react";
 import { SkillsData, SkillItem } from "@/lib/types";
 
 interface TechStackSectionProps {
@@ -9,7 +9,7 @@ interface TechStackSectionProps {
 }
 
 export default function TechStackSection({ skills }: TechStackSectionProps) {
-  const [activeTab, setActiveTab] = useState<"all" | "frontend" | "backend" | "database" | "tools" | "testing">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "frontend" | "backend" | "database" | "tools" | "testing" | "aiAssisted">("all");
   const [hoveredSkill, setHoveredSkill] = useState<SkillItem | null>(null);
 
   const categories = [
@@ -19,19 +19,21 @@ export default function TechStackSection({ skills }: TechStackSectionProps) {
     { id: "database", label: "Database", icon: <Database className="w-4 h-4" /> },
     { id: "tools", label: "Tools & DevOps", icon: <Wrench className="w-4 h-4" /> },
     { id: "testing", label: "Testing & QA", icon: <CheckCircle className="w-4 h-4" /> },
+    { id: "aiAssisted", label: "AI-Assisted Development", icon: <Bot className="w-4 h-4 text-[#C9A86A]" /> },
   ];
 
   const getSkillsToDisplay = () => {
     if (activeTab === "all") {
       return [
-        ...skills.frontend.map((s) => ({ ...s, cat: "Frontend" })),
-        ...skills.backend.map((s) => ({ ...s, cat: "Backend" })),
-        ...skills.database.map((s) => ({ ...s, cat: "Database" })),
-        ...skills.tools.map((s) => ({ ...s, cat: "Tools" })),
-        ...skills.testing.map((s) => ({ ...s, cat: "Testing" })),
+        ...(skills.frontend || []).map((s) => ({ ...s, cat: "Frontend" })),
+        ...(skills.backend || []).map((s) => ({ ...s, cat: "Backend" })),
+        ...(skills.database || []).map((s) => ({ ...s, cat: "Database" })),
+        ...(skills.tools || []).map((s) => ({ ...s, cat: "Tools" })),
+        ...(skills.testing || []).map((s) => ({ ...s, cat: "Testing" })),
+        ...(skills.aiAssisted || []).map((s) => ({ ...s, cat: "AI-Assisted" })),
       ];
     }
-    return skills[activeTab].map((s) => ({ ...s, cat: activeTab.toUpperCase() }));
+    return (skills[activeTab] || []).map((s) => ({ ...s, cat: activeTab.toUpperCase() }));
   };
 
   const currentSkills = getSkillsToDisplay();

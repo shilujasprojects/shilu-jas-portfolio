@@ -84,7 +84,7 @@ export interface SkillItem {
   name: string;
   level: string;
   highlight: boolean;
-  category?: "frontend" | "backend" | "database" | "tools" | "testing";
+  category?: "frontend" | "backend" | "database" | "tools" | "testing" | "aiAssisted" | string;
   projects: string[];
 }
 
@@ -94,6 +94,7 @@ export interface SkillsData {
   database: SkillItem[];
   tools: SkillItem[];
   testing: SkillItem[];
+  aiAssisted?: SkillItem[];
 }
 
 export interface HowIBuildStep {

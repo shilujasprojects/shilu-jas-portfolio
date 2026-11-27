@@ -53,7 +53,9 @@ export default function ResumePage() {
     setDownloading(true);
 
     try {
-      const html2pdf = (await import("html2pdf.js")).default;
+      const html2pdfModule = await import("html2pdf.js");
+      const html2pdf = html2pdfModule.default || (html2pdfModule as any);
+
       const fileName = `${data.profile.name ? data.profile.name.replace(/\s+/g, "_") : "Shilu_Jas"}_Resume.pdf`;
 
       const opt: any = {
@@ -67,8 +69,8 @@ export default function ResumePage() {
 
       await html2pdf().set(opt).from(element).save();
     } catch (err) {
-      console.error("PDF generation failed, falling back to print", err);
-      window.print();
+      console.error("PDF generation error:", err);
+      alert("Could not generate PDF download directly. Please ensure popups/downloads are allowed.");
     } finally {
       setDownloading(false);
     }
@@ -87,10 +89,11 @@ export default function ResumePage() {
 
   // Format skills dynamically from data
   const frontendSkills = data.skills?.frontend?.map((s) => s.name).join(", ") || "HTML5, CSS3, Bootstrap, JavaScript (ES6+), React.js, Next.js, Responsive Web Design";
-  const backendSkills = data.skills?.backend?.map((s) => s.name).join(", ") || "Node.js, Express.js, REST APIs, JWT, Authentication";
-  const databaseSkills = data.skills?.database?.map((s) => s.name).join(", ") || "MongoDB, Mongoose, MySQL";
+  const backendSkills = data.skills?.backend?.map((s) => s.name).join(", ") || "Node.js, Express.js, REST APIs, JWT, Authentication, Python, Django";
+  const databaseSkills = data.skills?.database?.map((s) => s.name).join(", ") || "MongoDB, Mongoose, MySQL, SQL";
   const toolsSkills = data.skills?.tools?.map((s) => s.name).join(", ") || "Git, GitHub, VS Code, Postman, Jira, Vercel";
-  const testingSkills = data.skills?.testing?.map((s) => s.name).join(", ") || "CRUD Operations, REST API Development, API Integration, MVC Architecture, Responsive Web Design";
+  const testingSkills = data.skills?.testing?.map((s) => s.name).join(", ") || "REST API Integration, MVC Architecture, Component-Driven Design, Manual & API Testing, Responsive UI Design";
+  const aiAssistedSkills = data.skills?.aiAssisted?.map((s) => s.name).join(", ") || "Cursor / AI IDEs, Antigravity AI Agent, GitHub Copilot, ChatGPT & Prompting";
 
   const isAts = themeMode === "ats";
 
@@ -161,7 +164,7 @@ export default function ResumePage() {
         </div>
       </div>
 
-      {/* Main Resume Canvas (Exact ATS Template Match) */}
+      {/* Main Resume Canvas (Single-Column ATS Standard Template) */}
       <div
         id="ats-resume-document"
         className={`max-w-4xl mx-auto shadow-2xl transition-all print-resume-container font-sans overflow-hidden ${isAts
@@ -170,34 +173,42 @@ export default function ResumePage() {
           }`}
       >
 
-        {/* 1. Header Dark Navy Blue Banner */}
+        {/* 1. Header Dark Navy Blue Banner with Selectable Plain Text */}
         <div className={`p-6 sm:p-8 text-left space-y-2 resume-header-banner ${isAts ? "bg-[#0B2545]" : "bg-[#0D1117] border-b border-[#C9A86A]/40"}`} style={{ backgroundColor: isAts ? "#0B2545" : "#0D1117", color: "#ffffff" }}>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-widest uppercase resume-header-name" style={{ color: "#ffffff" }}>
             {data.profile.name}
           </h1>
           <p className="text-xs sm:text-sm font-bold tracking-widest uppercase resume-header-role font-mono" style={{ color: "#90CAF9" }}>
-            {data.profile.role ? data.profile.role.toUpperCase() : "FULL STACK DEVELOPER (MERN)"}
+            {(data.profile.title || data.profile.role || "FULL STACK DEVELOPER (MERN)").toUpperCase()}
           </p>
 
-          <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1.5 text-xs pt-2 font-medium" style={{ color: "#ffffff" }}>
-            <a href={`mailto:${data.profile.email}`} className="hover:text-[#90CAF9] hover:underline transition-colors" style={{ color: "#ffffff" }}>
+          <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-1.5 text-xs pt-2 font-medium select-text" style={{ color: "#ffffff" }}>
+            <a href={`mailto:${data.profile.email}`} className="hover:text-[#90CAF9] no-underline transition-colors" style={{ color: "#ffffff" }}>
               {data.profile.email}
             </a>
             <span style={{ color: "#94a3b8" }}>|</span>
             <span style={{ color: "#ffffff" }}>{data.profile.phone}</span>
             <span style={{ color: "#94a3b8" }}>|</span>
             <span style={{ color: "#ffffff" }}>{data.profile.location}</span>
+            {data.profile.github && (
+              <>
+                <span style={{ color: "#94a3b8" }}>|</span>
+                <a href={data.profile.github} target="_blank" rel="noreferrer" className="hover:text-[#90CAF9] no-underline transition-colors" style={{ color: "#ffffff" }}>
+                  GitHub: {data.profile.github.replace(/^https?:\/\//, "")}
+                </a>
+              </>
+            )}
+            {data.profile.linkedin && (
+              <>
+                <span style={{ color: "#94a3b8" }}>|</span>
+                <a href={data.profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#90CAF9] no-underline transition-colors" style={{ color: "#ffffff" }}>
+                  LinkedIn: {data.profile.linkedin.replace(/^https?:\/\//, "")}
+                </a>
+              </>
+            )}
             <span style={{ color: "#94a3b8" }}>|</span>
-            <a href={data.profile.github} target="_blank" rel="noreferrer" className="hover:text-[#90CAF9] hover:underline transition-colors" style={{ color: "#ffffff" }}>
-              GitHub
-            </a>
-            <span style={{ color: "#94a3b8" }}>|</span>
-            <a href={data.profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#90CAF9] hover:underline transition-colors" style={{ color: "#ffffff" }}>
-              LinkedIn
-            </a>
-            <span style={{ color: "#94a3b8" }}>|</span>
-            <Link href="/" className="hover:text-[#90CAF9] hover:underline transition-colors" style={{ color: "#ffffff" }}>
-              Portfolio
+            <Link href="/" className="hover:text-[#90CAF9] no-underline transition-colors" style={{ color: "#ffffff" }}>
+              Portfolio: shilu-jas-portfolio.vercel.app
             </Link>
           </div>
         </div>
@@ -218,32 +229,20 @@ export default function ResumePage() {
             </p>
           </div>
 
-          {/* 3. TECHNICAL SKILLS SECTION */}
+          {/* 3. TECHNICAL SKILLS SECTION (Plain Lines) */}
           <div className="space-y-2.5 resume-section-block">
             <h2 className={`text-xs font-black tracking-wider uppercase pb-2.5 border-b-2 resume-section-heading ${isAts ? "text-[#0B2545] border-[#90CAF9]" : "text-[#C9A86A] border-[#C9A86A]/40"}`}>
               TECHNICAL SKILLS
             </h2>
             <div className={`text-xs space-y-1.5 ${isAts ? "text-slate-800" : "text-gray-200"}`}>
-              <div className="flex items-start">
-                <span className={`font-bold w-24 sm:w-28 shrink-0 ${isAts ? "text-slate-950" : "text-white"}`}>Frontend</span>
-                <span>{frontendSkills}</span>
-              </div>
-              <div className="flex items-start">
-                <span className={`font-bold w-24 sm:w-28 shrink-0 ${isAts ? "text-slate-950" : "text-white"}`}>Backend</span>
-                <span>{backendSkills}</span>
-              </div>
-              <div className="flex items-start">
-                <span className={`font-bold w-24 sm:w-28 shrink-0 ${isAts ? "text-slate-950" : "text-white"}`}>Database</span>
-                <span>{databaseSkills}</span>
-              </div>
-              <div className="flex items-start">
-                <span className={`font-bold w-24 sm:w-28 shrink-0 ${isAts ? "text-slate-950" : "text-white"}`}>Tools</span>
-                <span>{toolsSkills}</span>
-              </div>
-              <div className="flex items-start">
-                <span className={`font-bold w-24 sm:w-28 shrink-0 ${isAts ? "text-slate-950" : "text-white"}`}>Concepts</span>
-                <span>{testingSkills}</span>
-              </div>
+              <div><span className={`font-bold ${isAts ? "text-slate-950" : "text-white"}`}>Frontend: </span><span>{frontendSkills}</span></div>
+              <div><span className={`font-bold ${isAts ? "text-slate-950" : "text-white"}`}>Backend: </span><span>{backendSkills}</span></div>
+              <div><span className={`font-bold ${isAts ? "text-slate-950" : "text-white"}`}>Database: </span><span>{databaseSkills}</span></div>
+              <div><span className={`font-bold ${isAts ? "text-slate-950" : "text-white"}`}>Tools: </span><span>{toolsSkills}</span></div>
+              {aiAssistedSkills && (
+                <div><span className={`font-bold ${isAts ? "text-slate-950" : "text-white"}`}>AI-Assisted Dev: </span><span>{aiAssistedSkills}</span></div>
+              )}
+              <div><span className={`font-bold ${isAts ? "text-slate-950" : "text-white"}`}>Concepts: </span><span>{testingSkills}</span></div>
             </div>
           </div>
 
@@ -289,7 +288,7 @@ export default function ResumePage() {
                   <span className={`font-bold text-xs sm:text-sm ${isAts ? "text-slate-950" : "text-white"}`}>
                     {proj.title} – {proj.subtitle}
                   </span>
-                  <div className="flex items-center gap-3 no-print">
+                  <div className="flex items-center gap-3">
                     {proj.showLiveDemo !== false && proj.liveUrl && (
                       <a href={proj.liveUrl} target="_blank" rel="noreferrer" className="font-semibold text-xs text-blue-700 hover:underline">
                         Live Demo
@@ -366,7 +365,7 @@ export default function ResumePage() {
                           href={certLink}
                           target="_blank"
                           rel="noreferrer"
-                          className={`ml-2 inline-flex items-center gap-0.5 underline text-[11px] font-medium no-print ${isAts ? "text-blue-700 hover:text-blue-900" : "text-[#C9A86A] hover:text-[#E2C78E]"}`}
+                          className={`ml-2 inline-flex items-center gap-0.5 text-[11px] font-medium no-underline ${isAts ? "text-blue-700 hover:text-blue-900" : "text-[#C9A86A] hover:text-[#E2C78E]"}`}
                         >
                           View Certificate PDF <ExternalLink className="w-2.5 h-2.5" />
                         </a>
