@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Printer, ArrowLeft, ExternalLink, Download, Sun, Moon } from "lucide-react";
+import { Printer, ArrowLeft, Download, Sun, Moon } from "lucide-react";
 import { PortfolioData } from "@/lib/types";
 
 export default function ResumePage() {
@@ -207,9 +207,9 @@ export default function ResumePage() {
               </>
             )}
             <span style={{ color: "#94a3b8" }}>|</span>
-            <Link href="/" className="hover:text-[#90CAF9] no-underline transition-colors" style={{ color: "#ffffff" }}>
+            <a href="https://shilu-jas-portfolio.vercel.app" target="_blank" rel="noreferrer" className="hover:text-[#90CAF9] no-underline transition-colors" style={{ color: "#ffffff" }}>
               Portfolio: shilu-jas-portfolio.vercel.app
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -353,27 +353,14 @@ export default function ResumePage() {
               CERTIFICATIONS
             </h2>
             <ul className="space-y-1 text-xs">
-              {data.certifications?.map((cert, cIdx) => {
-                const certLink = cert.pdfUrl || cert.url;
-                return (
-                  <li key={cert.id || cIdx} className="flex items-start gap-2.5 leading-relaxed">
-                    <span className={`text-base leading-none select-none shrink-0 mt-0.5 ${isAts ? "text-slate-900 font-bold" : "text-gray-200"}`}>•</span>
-                    <span className={isAts ? "text-slate-800" : "text-gray-300"}>
-                      <span className="font-semibold">{cert.title}</span> – {cert.issuer} ({cert.year})
-                      {certLink && (
-                        <a
-                          href={certLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`ml-2 inline-flex items-center gap-0.5 text-[11px] font-medium no-underline ${isAts ? "text-blue-700 hover:text-blue-900" : "text-[#C9A86A] hover:text-[#E2C78E]"}`}
-                        >
-                          View Certificate PDF <ExternalLink className="w-2.5 h-2.5" />
-                        </a>
-                      )}
-                    </span>
-                  </li>
-                );
-              })}
+              {data.certifications?.map((cert, cIdx) => (
+                <li key={cert.id || cIdx} className="flex items-start gap-2.5 leading-relaxed">
+                  <span className={`text-base leading-none select-none shrink-0 mt-0.5 ${isAts ? "text-slate-900 font-bold" : "text-gray-200"}`}>•</span>
+                  <span className={isAts ? "text-slate-800" : "text-gray-300"}>
+                    <span className="font-semibold">{cert.title}</span> – {cert.issuer} ({cert.year})
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
 
