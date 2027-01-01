@@ -14,3 +14,10 @@ export function formatDate(dateString: string) {
     minute: "2-digit",
   });
 }
+
+/**
+ * Returns true when a project should be publicly shown on the portfolio and resume.
+ */
+export function isProjectVisible(project: { isVisible?: boolean }): boolean {
+  return project.isVisible !== false;
+}

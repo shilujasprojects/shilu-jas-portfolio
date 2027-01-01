@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Lock, Plus, Trash2, Edit3, Save, CheckCircle2, AlertCircle, ArrowLeft, Eye, MessageSquare, Briefcase, Code, FileText, Sparkles, RefreshCw, Award, Github, ToggleLeft, ToggleRight, Check, GraduationCap } from "lucide-react";
+import { Lock, Plus, Trash2, Edit3, Save, CheckCircle2, AlertCircle, ArrowLeft, Eye, EyeOff, MessageSquare, Briefcase, Code, FileText, Sparkles, RefreshCw, Award, Github, ToggleLeft, ToggleRight, Check, GraduationCap } from "lucide-react";
 import { PortfolioData, Project, ExperienceItem, SkillItem, CertificationItem, EducationItem, SkillsData } from "@/lib/types";
+import { isProjectVisible } from "@/lib/utils";
 
 export default function AdminStudio() {
   const [pin, setPin] = useState("");
@@ -152,6 +153,21 @@ export default function AdminStudio() {
   const handleDeleteProject = (slug: string) => {
     if (!data || !confirm("Are you sure you want to delete this project?")) return;
     const updatedProjects = data.projects.filter((p) => p.slug !== slug);
+    handleSaveData({ ...data, projects: updatedProjects });
+  };
+
+  const handleToggleProjectVisibility = (project: Project) => {
+    if (!data) return;
+    const nextVisible = !isProjectVisible(project);
+    const updatedProjects = data.projects.map((p) =>
+      (p.id === project.id || p.slug === project.slug) ? { ...p, isVisible: nextVisible } : p
+    );
+    handleSaveData({ ...data, projects: updatedProjects });
+  };
+
+  const handleSetAllProjectsVisibility = (visible: boolean) => {
+    if (!data) return;
+    const updatedProjects = data.projects.map((p) => ({ ...p, isVisible: visible }));
     handleSaveData({ ...data, projects: updatedProjects });
   };
 
@@ -455,68 +471,135 @@ export default function AdminStudio() {
           <div className="space-y-6">
             {!editingProject && !isAddingProject ? (
               <>
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-white">All Showcase Projects</h2>
-                  <button
-                    onClick={() => {
-                      setIsAddingProject(true);
-                      setEditingProject({
-                        id: `proj-${Date.now()}`,
-                        slug: "new-project",
-                        number: `0${(data.projects?.length || 0) + 1}`,
-                        title: "",
-                        category: "Full-Stack Web App",
-                        subtitle: "",
-                        summary: "",
-                        status: "Production Ready",
-                        featured: true,
-                        technologies: ["React.js", "Node.js", "MongoDB", "Express.js"],
-                        liveUrl: "",
-                        githubUrl: "",
-                        isLiveAvailable: false,
-                        showLiveDemo: false,
-                        showCaseStudy: true,
-                        showGithub: true,
-                        image: "/images/projects/preview.png",
-                        overview: "",
-                        problem: "",
-                        solution: "",
-                        keyFeatures: [
-                          { title: "Core Feature 1", desc: "Feature details" },
-                        ],
-                        architecture: {
-                          client: "React.js / Next.js",
-                          network: "Axios REST Client",
-                          api: "Express.js RESTful API",
-                          controllers: "Route Handlers",
-                          orm: "Mongoose ODM",
-                          database: "MongoDB Atlas",
-                        },
-                        challenges: [],
-                        walkthroughSteps: [],
-                      });
-                    }}
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-[#C9A86A] text-black hover:bg-[#E2C78E] transition-all flex items-center gap-1.5 cursor-pointer shadow"
-                  >
-                    <Plus className="w-4 h-4" />
-                    Add New Project
-                  </button>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="text-lg font-bold text-white">All Showcase Projects</h2>
+                    <div className="flex items-center gap-2 text-[11px] font-mono">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        {(data.projects || []).filter(isProjectVisible).length} Visible
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        {(data.projects || []).filter((p) => !isProjectVisible(p)).length} Hidden
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(data.projects?.length || 0) > 0 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleSetAllProjectsVisibility(true)}
+                          className="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                          title="Make all projects visible on Portfolio & Resume"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          Show All
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSetAllProjectsVisibility(false)}
+                          className="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10 transition-all flex items-center gap-1.5 cursor-pointer"
+                          title="Hide all projects from Portfolio & Resume"
+                        >
+                          <EyeOff className="w-3.5 h-3.5" />
+                          Hide All
+                        </button>
+                      </>
+                    )}
+                    <button
+                      onClick={() => {
+                        setIsAddingProject(true);
+                        setEditingProject({
+                          id: `proj-${Date.now()}`,
+                          slug: "new-project",
+                          number: `0${(data.projects?.length || 0) + 1}`,
+                          title: "",
+                          category: "Full-Stack Web App",
+                          subtitle: "",
+                          summary: "",
+                          status: "Production Ready",
+                          featured: true,
+                          technologies: ["React.js", "Node.js", "MongoDB", "Express.js"],
+                          liveUrl: "",
+                          githubUrl: "",
+                          isLiveAvailable: false,
+                          showLiveDemo: false,
+                          showCaseStudy: true,
+                          showGithub: true,
+                          isVisible: true,
+                          image: "/images/projects/preview.png",
+                          overview: "",
+                          problem: "",
+                          solution: "",
+                          keyFeatures: [
+                            { title: "Core Feature 1", desc: "Feature details" },
+                          ],
+                          architecture: {
+                            client: "React.js",
+                            network: "Axios REST Client",
+                            api: "Express.js RESTful API",
+                            controllers: "Route Handlers",
+                            orm: "Mongoose ODM",
+                            database: "MongoDB Atlas",
+                          },
+                          challenges: [],
+                          walkthroughSteps: [],
+                        });
+                      }}
+                      className="px-4 py-2 rounded-xl text-xs font-bold bg-[#C9A86A] text-black hover:bg-[#E2C78E] transition-all flex items-center gap-1.5 cursor-pointer shadow"
+                    >
+                      <Plus className="w-4 h-4" />
+                      Add New Project
+                    </button>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {data.projects?.map((project) => (
+                  {data.projects?.map((project) => {
+                    const visible = isProjectVisible(project);
+                    return (
                     <div
                       key={project.slug}
-                      className="p-5 rounded-2xl bg-[#0D1117] border border-white/10 space-y-4 flex flex-col justify-between"
+                      className={`p-5 rounded-2xl bg-[#0D1117] border space-y-4 flex flex-col justify-between transition-all ${
+                        visible
+                          ? "border-white/10"
+                          : "border-dashed border-amber-500/30 opacity-75"
+                      }`}
                     >
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-mono text-[#C9A86A] font-bold">
                             {project.number}
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-400">
-                            {project.category}
-                          </span>
+
+                          {/* Quick Public Visibility Toggle (Portfolio & Resume) */}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleProjectVisibility(project)}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer border ${
+                              visible
+                                ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25"
+                                : "bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500/25"
+                            }`}
+                            title="Switch between Visible and Hidden on Portfolio & Resume"
+                          >
+                            {visible ? (
+                              <>
+                                <Eye className="w-3 h-3" />
+                                Visible
+                              </>
+                            ) : (
+                              <>
+                                <EyeOff className="w-3 h-3" />
+                                Hidden
+                              </>
+                            )}
+                          </button>
+                        </div>
+
+                        <div className="text-[10px] font-mono text-gray-400">
+                          {project.category} · {visible ? "Shown on Portfolio & Resume" : "Saved in Admin only"}
                         </div>
 
                         <h3 className="text-base font-bold text-white">
@@ -558,7 +641,7 @@ export default function AdminStudio() {
                         </button>
                       </div>
                     </div>
-                  ))}
+                  );})}
                 </div>
               </>
             ) : (
@@ -584,7 +667,38 @@ export default function AdminStudio() {
                     {/* BUTTON VISIBILITY TOGGLES SECTION */}
                     <div className="p-4 rounded-xl bg-[#12161F] border border-[#C9A86A]/20 space-y-3">
                       <div className="text-xs font-bold text-[#C9A86A] uppercase font-mono">
-                        Button Visibility & Access Controls
+                        Public Visibility & Button Access Controls
+                      </div>
+
+                      {/* Public Visibility Toggle (Portfolio & Resume) */}
+                      <div className="flex items-center justify-between p-3 rounded-lg bg-[#0D1117] border border-white/10">
+                        <div>
+                          <div className="text-xs font-semibold text-white">Public Visibility (Portfolio &amp; Resume)</div>
+                          <div className="text-[10px] text-gray-400">
+                            {isProjectVisible(editingProject)
+                              ? "Visible publicly on your Portfolio website and Resume"
+                              : "Hidden from public Portfolio and Resume (saved in Admin only)"}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditingProject({ ...editingProject, isVisible: !isProjectVisible(editingProject) })}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer ${
+                            isProjectVisible(editingProject) ? "bg-emerald-500 text-black" : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                          }`}
+                        >
+                          {isProjectVisible(editingProject) ? (
+                            <>
+                              <Eye className="w-3.5 h-3.5" />
+                              VISIBLE
+                            </>
+                          ) : (
+                            <>
+                              <EyeOff className="w-3.5 h-3.5" />
+                              HIDDEN
+                            </>
+                          )}
+                        </button>
                       </div>
                       
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -851,7 +965,7 @@ export default function AdminStudio() {
                               type="text"
                               value={editingProject.architecture?.client || ""}
                               onChange={(e) => setEditingProject({ ...editingProject, architecture: { ...(editingProject.architecture || { client: "", network: "", api: "", controllers: "", orm: "", database: "" }), client: e.target.value } })}
-                              placeholder="React.js / Next.js"
+                              placeholder="React.js"
                               className="w-full px-2.5 py-1.5 rounded-lg bg-[#0D1117] border border-white/10 text-white"
                             />
                           </div>

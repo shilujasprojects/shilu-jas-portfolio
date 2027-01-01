@@ -10,7 +10,7 @@ interface AboutSectionProps {
 
 export default function AboutSection({ data }: AboutSectionProps) {
   const highlights = [
-    { title: "Frontend Engineering", desc: "React.js, Next.js, responsive layouts, modular state" },
+    { title: "Frontend Engineering", desc: "React.js, responsive layouts, modular state" },
     { title: "Backend Architecture", desc: "Node.js, Express.js RESTful APIs, middleware & controllers" },
     { title: "Database Systems", desc: "MongoDB, Mongoose schemas, relational SQL & indexing" },
     { title: "Security & Auth", desc: "JWT authentication, HTTP-only tokens, route guards" },
@@ -90,7 +90,7 @@ export default function AboutSection({ data }: AboutSectionProps) {
 
             <div className="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed font-normal">
               <p>
-                I am a Full-Stack Developer with hands-on experience building modern, responsive, and scalable web applications. My foundation is built on the **MERN Stack (MongoDB, Express.js, React.js, Node.js)** alongside modern frameworks like **Next.js**.
+                I am a Full-Stack Developer with hands-on experience building modern, responsive, and scalable web applications. My foundation is built on the **MERN Stack (MongoDB, Express.js, React.js, Node.js)**.
               </p>
               <p>
                 From architecting database relationships and RESTful endpoints to designing polished user interfaces with micro-interactions, I focus on the complete product lifecycle. I believe in clean code, practical architecture, and software that delivers immediate value.

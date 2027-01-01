@@ -70,6 +70,7 @@ export interface Project {
   showLiveDemo: boolean;
   showCaseStudy: boolean;
   showGithub: boolean;
+  isVisible?: boolean;
   image: string;
   overview: string;
   problem: string;

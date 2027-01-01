@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Terminal, CornerDownLeft, Sparkles, Check } from "lucide-react";
 import { PortfolioData } from "@/lib/types";
+import { isProjectVisible } from "@/lib/utils";
 
 interface DeveloperTerminalProps {
   data: PortfolioData;
@@ -33,7 +34,7 @@ export default function DeveloperTerminal({ data }: DeveloperTerminalProps) {
         command: "tech_stack",
         output: (
           <div className="flex flex-wrap gap-1.5 py-1">
-            {["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "REST APIs", "JWT", "Tailwind CSS"].map((tech) => (
+            {["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "REST APIs", "JWT", "Tailwind CSS"].map((tech) => (
               <span key={tech} className="px-2 py-0.5 rounded bg-white/10 text-emerald-400 text-xs font-mono">
                 {tech}
               </span>
@@ -84,7 +85,7 @@ export default function DeveloperTerminal({ data }: DeveloperTerminalProps) {
       case "skills":
         outputNode = (
           <div className="space-y-1.5 py-1">
-            <div><span className="text-gray-400 text-xs">Frontend:</span> <span className="text-emerald-400 text-xs">React, Next.js, JavaScript, Tailwind, Bootstrap, Framer Motion</span></div>
+            <div><span className="text-gray-400 text-xs">Frontend:</span> <span className="text-emerald-400 text-xs">React, JavaScript, Tailwind, Bootstrap, Framer Motion</span></div>
             <div><span className="text-gray-400 text-xs">Backend:</span> <span className="text-emerald-400 text-xs">Node.js, Express.js, REST APIs, JWT</span></div>
             <div><span className="text-gray-400 text-xs">Database:</span> <span className="text-emerald-400 text-xs">MongoDB, Mongoose, MySQL</span></div>
             <div><span className="text-gray-400 text-xs">Tools/QA:</span> <span className="text-emerald-400 text-xs">Postman, Git, Jira, Vercel</span></div>
@@ -99,18 +100,22 @@ export default function DeveloperTerminal({ data }: DeveloperTerminalProps) {
           </div>
         );
         break;
-      case "projects":
-        outputNode = (
+      case "projects": {
+        const visibleProjects = (data.projects || []).filter(isProjectVisible);
+        outputNode = visibleProjects.length > 0 ? (
           <div className="space-y-1.5 text-xs text-gray-300">
-            {data.projects.map((p) => (
+            {visibleProjects.map((p) => (
               <div key={p.slug} className="flex items-center justify-between border-b border-white/5 pb-1">
                 <span className="text-white font-medium">{p.title}</span>
                 <span className="text-gray-500 font-mono">{p.category}</span>
               </div>
             ))}
           </div>
+        ) : (
+          <div className="text-xs text-gray-400">No public projects are currently listed.</div>
         );
         break;
+      }
       case "experience":
         outputNode = (
           <div className="space-y-1.5 text-xs text-gray-300">

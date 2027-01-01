@@ -13,9 +13,14 @@ interface ProjectsSectionProps {
 export default function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<"all" | "featured">("all");
 
+  if (!projects || projects.length === 0) {
+    return null;
+  }
+
   const displayedProjects = filter === "featured"
     ? projects.filter((p) => p.featured)
     : projects;
+  const eventuraProject = projects.find((p) => p.slug === "eventura");
 
   return (
     <section id="projects" className="py-20 lg:py-28 relative bg-[#08090B]">
@@ -52,6 +57,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
         </div>
 
         {/* Bottom Banner for Flagship Eventura */}
+        {eventuraProject && eventuraProject.showCaseStudy !== false && (
         <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#12161F] via-[#0D1117] to-[#12161F] border border-[#C9A86A]/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-1.5 text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#C9A86A] font-semibold">
@@ -74,6 +80,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
+        )}
       </div>
     </section>
   );

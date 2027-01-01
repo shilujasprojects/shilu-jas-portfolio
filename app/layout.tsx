@@ -5,13 +5,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://shilujas.dev"),
   title: "Shilu Jas | Full-Stack Developer & MERN Specialist",
   description:
-    "Portfolio of Shilu Jas, Full-Stack Developer specializing in MERN Stack, React.js, Next.js, Node.js, and scalable RESTful API architectures. Building digital experiences that actually work.",
+    "Portfolio of Shilu Jas, Full-Stack Developer specializing in MERN Stack, React.js, Node.js, and scalable RESTful API architectures. Building digital experiences that actually work.",
   keywords: [
     "Shilu Jas",
     "Full-Stack Developer",
     "MERN Stack",
     "React Developer",
-    "Next.js Developer",
     "Node.js Developer",
     "Software Engineer",
     "Kozhikode Developer",
@@ -67,7 +66,6 @@ export default function RootLayout({
     ],
     knowsAbout: [
       "React.js",
-      "Next.js",
       "Node.js",
       "Express.js",
       "MongoDB",

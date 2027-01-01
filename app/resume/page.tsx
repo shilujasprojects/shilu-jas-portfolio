@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Printer, ArrowLeft, Download, Sun, Moon } from "lucide-react";
 import { PortfolioData } from "@/lib/types";
+import { isProjectVisible } from "@/lib/utils";
 
 export default function ResumePage() {
   const [data, setData] = useState<PortfolioData | null>(null);
@@ -88,7 +89,7 @@ export default function ResumePage() {
   }
 
   // Format skills dynamically from data
-  const frontendSkills = data.skills?.frontend?.map((s) => s.name).join(", ") || "HTML5, CSS3, Bootstrap, JavaScript (ES6+), React.js, Next.js, Responsive Web Design";
+  const frontendSkills = data.skills?.frontend?.map((s) => s.name).join(", ") || "HTML5, CSS3, Bootstrap, JavaScript (ES6+), React.js, Responsive Web Design";
   const backendSkills = data.skills?.backend?.map((s) => s.name).join(", ") || "Node.js, Express.js, REST APIs, JWT, Authentication, Python, Django";
   const databaseSkills = data.skills?.database?.map((s) => s.name).join(", ") || "MongoDB, Mongoose, MySQL, SQL";
   const toolsSkills = data.skills?.tools?.map((s) => s.name).join(", ") || "Git, GitHub, VS Code, Postman, Jira, Vercel";
@@ -96,6 +97,7 @@ export default function ResumePage() {
   const aiAssistedSkills = data.skills?.aiAssisted?.map((s) => s.name).join(", ") || "Cursor / AI IDEs, Antigravity AI Agent, GitHub Copilot, ChatGPT & Prompting";
 
   const isAts = themeMode === "ats";
+  const visibleProjects = (data.projects || []).filter(isProjectVisible);
 
   return (
     <div className={`min-h-screen py-6 px-4 sm:px-6 lg:px-8 transition-colors ${isAts ? "bg-slate-100" : "bg-[#08090B]"}`}>
@@ -277,12 +279,13 @@ export default function ResumePage() {
           </div>
 
           {/* 5. PROJECTS SECTION */}
+          {visibleProjects.length > 0 && (
           <div className="space-y-4 resume-section-block">
             <h2 className={`text-xs font-black tracking-wider uppercase pb-2.5 border-b-2 resume-section-heading ${isAts ? "text-[#0B2545] border-[#90CAF9]" : "text-[#C9A86A] border-[#C9A86A]/40"}`}>
               PROJECTS
             </h2>
 
-            {data.projects.map((proj) => (
+            {visibleProjects.map((proj) => (
               <div key={proj.slug} className="space-y-1.5 resume-item-block">
                 <div className="flex justify-between items-start text-xs">
                   <span className={`font-bold text-xs sm:text-sm ${isAts ? "text-slate-950" : "text-white"}`}>
@@ -325,6 +328,7 @@ export default function ResumePage() {
               </div>
             ))}
           </div>
+          )}
 
           {/* 6. EDUCATION SECTION */}
           <div className="space-y-3 resume-section-block">

@@ -47,7 +47,7 @@ export default function HeroSection({ data }: HeroSectionProps) {
             {/* Tech Badges Quick Bar */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 text-xs text-gray-400 font-mono">
               <span className="text-gray-500">Core:</span>
-              {["MERN Stack", "React.js", "Next.js", "Node.js", "Express.js", "MongoDB"].map((badge) => (
+              {["MERN Stack", "React.js", "Node.js", "Express.js", "MongoDB"].map((badge) => (
                 <span key={badge} className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/5 border border-white/5 text-gray-300 text-[11px] sm:text-xs">
                   {badge}
                 </span>

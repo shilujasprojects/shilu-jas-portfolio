@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import ProjectWalkthrough from "@/components/ProjectWalkthrough";
 import { getPortfolioData, getProjectBySlug } from "@/lib/data";
+import { isProjectVisible } from "@/lib/utils";
 import type { Metadata } from "next";
 
 export const revalidate = 0;
@@ -19,7 +20,7 @@ interface ProjectPageProps {
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const project = await getProjectBySlug(params.slug);
-  if (!project) {
+  if (!project || !isProjectVisible(project)) {
     return { title: "Project Not Found" };
   }
   return {
@@ -36,17 +37,18 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
   const data = await getPortfolioData();
   const project = await getProjectBySlug(params.slug);
 
-  if (!project) {
+  if (!project || !isProjectVisible(project)) {
     notFound();
   }
 
   const showLive = project.showLiveDemo !== false && project.isLiveAvailable && Boolean(project.liveUrl);
   const showCode = project.showGithub !== false && Boolean(project.githubUrl);
 
-  // Find index for next/prev project navigation
-  const currentIndex = data.projects.findIndex((p) => p.slug === project.slug);
-  const nextProject = data.projects[(currentIndex + 1) % data.projects.length];
-  const prevProject = data.projects[(currentIndex - 1 + data.projects.length) % data.projects.length];
+  // Find index for next/prev project navigation among visible projects only
+  const visibleProjects = (data.projects || []).filter(isProjectVisible);
+  const currentIndex = visibleProjects.findIndex((p) => p.slug === project.slug);
+  const nextProject = visibleProjects.length > 1 ? visibleProjects[(currentIndex + 1) % visibleProjects.length] : null;
+  const prevProject = visibleProjects.length > 1 ? visibleProjects[(currentIndex - 1 + visibleProjects.length) % visibleProjects.length] : null;
 
   return (
     <main className="min-h-screen bg-[#08090B] text-primaryText">
@@ -259,6 +261,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
           )}
 
           {/* Next / Previous Project Footer Navigation */}
+          {prevProject && nextProject && (
           <div className="pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               href={`/projects/${prevProject.slug}`}
@@ -286,6 +289,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
               <ChevronRight className="w-5 h-5 text-gray-500 group-hover:text-[#C9A86A] transition-colors" />
             </Link>
           </div>
+          )}
 
         </div>
       </section>

@@ -7,14 +7,15 @@ import { CurrentlyBuildingItem } from "@/lib/types";
 
 interface CurrentlyBuildingProps {
   items: CurrentlyBuildingItem[];
+  showEventuraLink?: boolean;
 }
 
-export default function CurrentlyBuilding({ items }: CurrentlyBuildingProps) {
+export default function CurrentlyBuilding({ items, showEventuraLink = true }: CurrentlyBuildingProps) {
   const getIcon = (id: string) => {
     switch (id) {
       case "eventura":
         return <Calendar className="w-5 h-5 text-[#C9A86A]" />;
-      case "nextjs":
+      case "react":
         return <Cpu className="w-5 h-5 text-cyan-400" />;
       case "backend":
         return <Server className="w-5 h-5 text-emerald-400" />;
@@ -64,7 +65,7 @@ export default function CurrentlyBuilding({ items }: CurrentlyBuildingProps) {
                 </p>
               </div>
 
-              {item.id === "eventura" && (
+              {item.id === "eventura" && showEventuraLink && (
                 <div className="pt-4 mt-2 border-t border-white/5">
                   <Link
                     href="/projects/eventura"

@@ -53,7 +53,7 @@ export default function ResumeSection({ data }: ResumeSectionProps) {
                   {data.profile.name} — {data.profile.role}
                 </h3>
                 <p className="text-sm text-gray-300 mt-2 leading-relaxed">
-                  Specialized in MERN Stack, React.js, Next.js, and RESTful API backend architectures.
+                  Specialized in MERN Stack, React.js, and RESTful API backend architectures.
                   Featuring 3 professional internships at Zonemac Solutions, Bairuhatech, and ICT Academy UL Cyberpark.
                 </p>
               </div>
@@ -109,7 +109,7 @@ export default function ResumeSection({ data }: ResumeSectionProps) {
                 </div>
                 <div className="space-y-1">
                   <div className="font-bold text-gray-800 text-[9px] uppercase tracking-wider border-b border-gray-300 pb-0.5">TECHNICAL SKILLS</div>
-                  <div className="text-gray-700">React.js, Next.js, Node.js, Express, MongoDB, REST APIs</div>
+                  <div className="text-gray-700">React.js, Node.js, Express, MongoDB, REST APIs</div>
                 </div>
                 <div className="space-y-1">
                   <div className="font-bold text-gray-800 text-[9px] uppercase tracking-wider border-b border-gray-300 pb-0.5">INTERNSHIPS</div>

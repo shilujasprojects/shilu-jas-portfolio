@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Briefcase, FileText, Sparkles, Settings, Sun, Moon } from "lucide-react";
 import RecruiterModal from "./RecruiterModal";
 import { PortfolioData } from "@/lib/types";
+import { isProjectVisible } from "@/lib/utils";
 
 interface NavbarProps {
   data: PortfolioData;
@@ -52,10 +53,12 @@ export default function Navbar({ data }: NavbarProps) {
     }
   };
 
+  const hasVisibleProjects = (data.projects || []).some(isProjectVisible);
+
   const navLinks = [
     { name: "Home", href: "/#hero" },
     { name: "About", href: "/#about" },
-    { name: "Projects", href: "/#projects" },
+    ...(hasVisibleProjects ? [{ name: "Projects", href: "/#projects" }] : []),
     { name: "Skills", href: "/#skills" },
     { name: "How I Build", href: "/#how-i-build" },
     { name: "Experience", href: "/#experience" },

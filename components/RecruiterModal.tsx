@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { X, Check, Copy, ExternalLink, Download, Mail, Phone, MapPin, Briefcase, Code, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { PortfolioData } from "@/lib/types";
+import { isProjectVisible } from "@/lib/utils";
 
 interface RecruiterModalProps {
   isOpen: boolean;
@@ -16,6 +17,9 @@ export default function RecruiterModal({ isOpen, onClose, data }: RecruiterModal
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   if (!isOpen) return null;
+
+  const visibleProjects = (data.projects || []).filter(isProjectVisible);
+  const flagshipProject = visibleProjects.find((p) => p.slug === "eventura") || visibleProjects[0];
 
   const copyToClipboard = (text: string, type: "email" | "phone") => {
     navigator.clipboard.writeText(text);
@@ -110,7 +114,7 @@ export default function RecruiterModal({ isOpen, onClose, data }: RecruiterModal
             Key Technologies
           </h3>
           <div className="flex flex-wrap gap-1.5">
-            {["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "REST APIs", "JWT", "Tailwind CSS", "Postman", "Git"].map((tech) => (
+            {["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "REST APIs", "JWT", "Tailwind CSS", "Postman", "Git"].map((tech) => (
               <span key={tech} className="px-2.5 py-1 rounded text-xs bg-white/5 border border-white/10 text-gray-200">
                 {tech}
               </span>
@@ -119,34 +123,40 @@ export default function RecruiterModal({ isOpen, onClose, data }: RecruiterModal
         </div>
 
         {/* Top Highlight Projects */}
+        {flagshipProject && (
         <div className="mb-6">
           <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-            Flagship Project: Eventura
+            Flagship Project: {flagshipProject.title}
           </h3>
           <div className="p-3.5 rounded-xl bg-[#12161F] border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
-              <div className="font-semibold text-white text-sm">Eventura — Event Booking & Management Platform</div>
-              <div className="text-xs text-gray-400 mt-0.5">MERN Stack (React, Node, Express, MongoDB, JWT, Bootstrap)</div>
+              <div className="font-semibold text-white text-sm">{flagshipProject.title} — {flagshipProject.subtitle}</div>
+              <div className="text-xs text-gray-400 mt-0.5">{flagshipProject.technologies.slice(0, 6).join(", ")}</div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <Link
-                href="/projects/eventura"
-                onClick={onClose}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#C9A86A] text-black hover:bg-[#E2C78E] transition-colors"
-              >
-                Case Study →
-              </Link>
-              <a
-                href={data.projects[0]?.liveUrl || "#"}
-                target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition-colors flex items-center gap-1"
-              >
-                Live Demo <ExternalLink className="w-3 h-3" />
-              </a>
+              {flagshipProject.showCaseStudy !== false && (
+                <Link
+                  href={`/projects/${flagshipProject.slug}`}
+                  onClick={onClose}
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#C9A86A] text-black hover:bg-[#E2C78E] transition-colors"
+                >
+                  Case Study →
+                </Link>
+              )}
+              {flagshipProject.showLiveDemo !== false && flagshipProject.isLiveAvailable && flagshipProject.liveUrl && (
+                <a
+                  href={flagshipProject.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 text-white hover:bg-white/20 transition-colors flex items-center gap-1"
+                >
+                  Live Demo <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
           </div>
         </div>
+        )}
 
         {/* Quick Contact & Action Buttons */}
         <div className="border-t border-white/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3">

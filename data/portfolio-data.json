@@ -176,7 +176,8 @@
           "name": "Admin Management",
           "desc": "Admin reviews booking request, verifies payment, and assigns vendors."
         }
-      ]
+      ],
+      "isVisible": true
     },
     {
       "id": "empty-freight",
@@ -258,7 +259,8 @@
           "name": "Deal Finalization",
           "desc": "Transporter accepts the cargo load, locking the return route capacity."
         }
-      ]
+      ],
+      "isVisible": false
     },
     {
       "id": "hospital-management",
@@ -326,7 +328,8 @@
           "name": "Doctor Consultation",
           "desc": "Doctor reviews medical history and enters digital prescription."
         }
-      ]
+      ],
+      "isVisible": false
     }
   ],
   "skills": {
@@ -528,45 +531,6 @@
           "eventura",
           "victory-ecom-connect",
           "empty-freight"
-        ]
-      }
-    ],
-    "aiAssisted": [
-      {
-        "name": "Cursor / AI IDEs",
-        "level": "Advanced",
-        "highlight": true,
-        "category": "aiAssisted",
-        "projects": [
-          "eventura",
-          "empty-freight"
-        ]
-      },
-      {
-        "name": "Antigravity AI Agent",
-        "level": "Advanced",
-        "highlight": true,
-        "category": "aiAssisted",
-        "projects": [
-          "eventura"
-        ]
-      },
-      {
-        "name": "GitHub Copilot",
-        "level": "Proficient",
-        "highlight": true,
-        "category": "aiAssisted",
-        "projects": [
-          "eventura"
-        ]
-      },
-      {
-        "name": "ChatGPT & Prompting",
-        "level": "Advanced",
-        "highlight": false,
-        "category": "aiAssisted",
-        "projects": [
-          "hospital-management"
         ]
       }
     ]
@@ -788,5 +752,14 @@
       }
     ]
   },
-  "messages": []
+  "messages": [
+    {
+      "id": "msg-1790958462247",
+      "name": "adhil",
+      "email": "adhilkptl@gmail.com",
+      "subject": "contact us for web developer position",
+      "message": "\nFor the past year I've been building full-stack apps with the MERN stack. At Zonemac Solutions I work on React interfaces and the Node/Express APIs behind them, and before that at Bairuhatech I built responsive UI components and tracked bugs using manual testing with the dev team. I enjoy the point where a clean interface meets a well-behaved API, and that's where I do my best work.\n\nMy best example is Eventura, an event booking platform I built with React, Node.js, MongoDB and Framer Motion. It has live event filtering, customisable packages, and a multi-step booking flow with validation and price calculation. Live demo: https://eventura-beta.vercel.app/  | Github Code: https://github.com/shilujasprojects/Eventura\n\nI finished my MCA at KMCT School of Business in 2025 and I like learning new tools as I go. [Optional: I'm currently learning Next.js.]\n",
+      "timestamp": "2026-10-02T16:27:42.248Z"
+    }
+  ]
 }
